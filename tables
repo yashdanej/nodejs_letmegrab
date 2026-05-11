@@ -1,0 +1,109 @@
+create database ecom_db;
+use ecom_db;
+create table users (
+  id int auto_increment primary key,
+  name varchar(100) not null,
+  email varchar(150) unique not null,
+  password varchar(255) not null,
+  wallet_points int default 100,
+  created_at timestamp default current_timestamp
+);
+create table sellers (
+  id int auto_increment primary key,
+  name varchar(100) not null,
+  email varchar(150) unique not null,
+  password varchar(255) not null,
+  shop_name varchar(150) not null,
+  created_at timestamp default current_timestamp
+);
+
+create table coupons (
+  id int auto_increment primary key,
+  code varchar(50) unique not null,
+  discount_percent int not null,
+  is_active boolean default true
+);
+
+create table user_coupons (
+  id int auto_increment primary key,
+  user_id int not null,
+  coupon_id int not null,
+  is_used boolean default false,
+  foreign key (user_id) references users(id),
+  foreign key (coupon_id) references coupons(id)
+);
+
+create table products (
+  id int auto_increment primary key,
+  seller_id int not null,
+  name varchar(200) not null,
+  description text,
+  price decimal(10,2) not null,
+  stock int default 0,
+  category varchar(100),
+  created_at timestamp default current_timestamp,
+  foreign key (seller_id) references sellers(id)
+);
+
+create table cart (
+  id int auto_increment primary key,
+  user_id int not null,
+  product_id int not null,
+  quantity int default 1,
+  unique key (user_id, product_id),
+  foreign key (user_id) references users(id),
+  foreign key (product_id) references products(id)
+);
+
+create table orders (
+  id int auto_increment primary key,
+  user_id int not null,
+  coupon_id int default null,
+  subtotal decimal(10,2) not null,
+  discount_amount decimal(10,2) default 0,
+  wallet_points_used int default 0,
+  wallet_discount decimal(10,2) default 0,
+  total_amount decimal(10,2) not null,
+  payment_status enum('pending', 'success', 'failure') default 'pending',
+  order_status enum('placed', 'processing', 'shipped', 'delivered', 'cancelled') default 'placed',
+  created_at timestamp default current_timestamp,
+  foreign key (user_id) references users(id),
+  foreign key (coupon_id) references coupons(id)
+);
+
+create table order_items (
+  id int auto_increment primary key,
+  order_id int not null,
+  product_id int not null,
+  quantity int not null,
+  price decimal(10,2) not null,
+  foreign key (order_id) references orders(id),
+  foreign key (product_id) references products(id)
+);
+
+insert into coupons (code, discount_percent)
+values ('welcome10', 10);
+
+alter table users
+add index idx_users_email (email);
+
+alter table sellers
+add index idx_sellers_email (email),
+add index idx_shop_name (shop_name);
+
+alter table products
+add index idx_products_seller (seller_id),
+add index idx_products_stock (stock);
+
+alter table cart
+add index idx_cart_user (user_id),
+add index idx_cart_product (product_id);
+
+alter table orders
+add index idx_orders_user (user_id),
+add index idx_order_status (order_status),
+add index idx_orders_created (created_at);
+
+alter table order_items
+add index idx_order_items_order (order_id),
+add index idx_order_items_product (product_id);

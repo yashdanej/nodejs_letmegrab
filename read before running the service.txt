@@ -1,0 +1,19 @@
+-> configure .env in the root
+
+-> .env
+PORT=PORT
+DB_HOST=DB_HOST
+DB_USER=DB_USER
+DB_PASSWORD=DB_PASSWORD
+DB_NAME=DB_NAME
+JWT_SECRET=JWT_SECRET
+JWT_EXPIRES_IN=JWT_EXPIRES_IN
+WALLET_POINTS=100
+
+-> then on the terminal
+npm i
+npm run dev
+
+-> but since i have already deployed app on the render server you can find the url below
+
+-> I wanted to add redis also but since i dont have the VPS server to host redis, I did not implement
