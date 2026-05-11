@@ -1,3 +1,5 @@
+// if you want to run in local machine then
+
 -> configure .env in the root
 
 -> .env
@@ -10,10 +12,16 @@ JWT_SECRET=JWT_SECRET
 JWT_EXPIRES_IN=JWT_EXPIRES_IN
 WALLET_POINTS=100
 
+-> now run sql queries which are in tables file
+
 -> then on the terminal
 npm i
 npm run dev
 
+-----------------------------------------
+
+// but if you want to test in production
 -> but since i have already deployed app on the render server you can find the url below
+https://nodejs-letmegrab.onrender.com/api/v1
 
 -> I wanted to add redis also but since i dont have the VPS server to host redis, I did not implement
